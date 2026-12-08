@@ -3,6 +3,8 @@
 {
   "name": "go-on",
   "compatibility_date": "2026-11-01",
+  // Workers Builds runs `wrangler preview` for branches (PRs): each gets its own preview link.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // /tools is served from tools.html; /tools/ redirects to /tools.
