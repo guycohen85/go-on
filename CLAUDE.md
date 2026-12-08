@@ -35,14 +35,14 @@ No new libraries or services without the user's approval.
 ```
 npm install
 npm run dev       # local dev server
-npm run build     # static build to dist/
+npm run build     # astro check, static build to dist/, link check (noindex while .env.production sets PUBLIC_PREVIEW)
 npm run preview   # serve the build
 npm run check     # astro check (types)
 npm run check:links  # internal link check on dist/
 node scripts/make-icons.mjs  # regenerate icons from the logo
 # deploy: automatic on push to main (Workers Builds). By hand:
-PUBLIC_PREVIEW=1 npm run build && npx wrangler deploy  # Guy's Cloudflare account for now, noindex
-SITE_URL=<final URL> npm run build && npx wrangler deploy  # deploy at launch
+npm run build && npx wrangler deploy  # Guy's Cloudflare account for now
+# at launch: remove PUBLIC_PREVIEW from .env.production and set SITE_URL=<final URL> as a build variable
 ```
 
 ## Workflow

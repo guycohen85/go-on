@@ -1,5 +1,5 @@
 // Cloudflare Workers with static assets: serves dist/ as is, no Worker code.
-// Deploy: PUBLIC_PREVIEW=1 npm run build && npx wrangler deploy (for now in Guy's Cloudflare account).
+// Deploy: automatic on push to main (Workers Builds); by hand: npm run build && npx wrangler deploy.
 {
   "name": "go-on",
   "compatibility_date": "2026-11-01",
