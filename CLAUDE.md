@@ -26,7 +26,7 @@ No new libraries or services without the user's approval.
 - Write number ranges as "18 עד 44", not "18–44" (bidi reverses digit–digit in RTL). Technique names like "נשימה 4–6" are not ranges.
 - Accessibility (IS 5568 / WCAG AA): labels on every field, visible focus, keyboard navigation, alt text, contrast as in `DESIGN.md`, touch targets ≥ 44px.
 - Visual level 1: CSS transitions only; honor `prefers-reduced-motion`.
-- Privacy: no analytics, no cookies, no third-party requests except the feedback POST. Never send personal content anywhere. Show "נשמר רק בטלפון הזה" wherever the user writes.
+- Privacy: no cookies, no third-party requests except the feedback POST and Cloudflare Web Analytics (anonymous page views, no cookies or storage; token in `.env.production`). Never send personal content anywhere. Show "נשמר רק בטלפון הזה" wherever the user writes.
 - Medical content is general information, not advice: keep the disclaimer and never add personal medical recommendations.
 - Keep content in `src/content/`, not in components, so a CMS can be added later.
 - Placeholders for missing content: `[חסר: ...]`. Draft text from the spec stays marked `[טיוטה מהאפיון – לבדיקה]` (`draft: true`), and content Claude added is marked `[טיוטה – לבדיקה]` (`draft: "[טיוטה – לבדיקה]"`), until the client approves it.

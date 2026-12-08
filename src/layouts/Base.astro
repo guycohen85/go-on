@@ -18,6 +18,8 @@ const {
 } = Astro.props;
 // Share previews need an absolute image URL, so only when the site URL is known (astro.config `site`).
 const og = Astro.site ? new URL(url('/og-image.png'), Astro.site).href : null;
+// Cloudflare Web Analytics: page views only, no cookies or storage; production builds with a token only.
+const beaconToken = import.meta.env.PROD ? import.meta.env.PUBLIC_CF_BEACON_TOKEN : undefined;
 const fullTitle = title ? `${title} | GO ON` : 'GO ON: תמיכה, מידע וכלים לצעירים שמתמודדים עם סרטן';
 ---
 <!doctype html>
@@ -71,5 +73,13 @@ const fullTitle = title ? `${title} | GO ON` : 'GO ON: תמיכה, מידע וכ
       <UpdateNotice />
       <BottomNav current={current} />
     </div>
+    {beaconToken && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: beaconToken })}
+      ></script>
+    )}
   </body>
 </html>
