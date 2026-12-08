@@ -1,8 +1,10 @@
 // Cloudflare Workers with static assets: serves dist/ as is, no Worker code.
-// Deploy: npm run build && npx wrangler deploy (in the client's Cloudflare account).
+// Deploy: automatic on push to main (Workers Builds); by hand: npm run build && npx wrangler deploy.
 {
   "name": "go-on",
   "compatibility_date": "2026-11-01",
+  // Workers Builds runs `wrangler preview` for branches (PRs): each gets its own preview link.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // /tools is served from tools.html; /tools/ redirects to /tools.
