@@ -1,10 +1,12 @@
-# Preview deploy to GitHub Pages (https://guycohen85.github.io/go-on/) on every push to main.
-# The final site goes to Cloudflare Workers in the client's account (milestone 6).
-name: Preview on GitHub Pages
+# GitHub Pages (https://guycohen85.github.io/go-on/) now only says the site has moved to
+# Cloudflare (https://go-on.guycohen85.workers.dev) and redirects there, keeping the path.
+# Its sw.js clears the old app from phones that opened the preview. The mockups are gone.
+name: Moved notice on GitHub Pages
 
 on:
   push:
     branches: [main]
+    paths: [pages-moved/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
@@ -19,29 +21,13 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      BASE_PATH: /go-on/
-      SITE_URL: https://guycohen85.github.io
-      PUBLIC_PREVIEW: '1'
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 26
-          cache: npm
-      - run: npm ci
-      - run: npm run check
-      - run: npm run build
-      - run: npm run check:links
-      # Keep the mockups the client already has links to (they use the logo mark from assets/).
-      - name: Add the mockups
-        run: |
-          mkdir -p dist/docs dist/assets/logo
-          cp -r docs/mockup dist/docs/mockup
-          cp assets/logo/go-on-mark.svg dist/assets/logo/
+      # GitHub Pages serves 404.html for every unknown path, so old deep links redirect too.
+      - run: cp pages-moved/index.html pages-moved/404.html
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: pages-moved
 
   deploy:
     needs: build

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <title>GO ON עבר לכתובת חדשה</title>
+  <!-- Fallback when JavaScript is off: the new home page. -->
+  <noscript><meta http-equiv="refresh" content="6; url=https://go-on.guycohen85.workers.dev/"></noscript>
+  <style>
+    body { margin: 0; background: oklch(100% 0 0); color: oklch(35.1% 0.165 268.8);
+      font-family: Assistant, system-ui, sans-serif; font-size: 17px; line-height: 1.55; }
+    main { max-width: 68ch; margin-inline: auto; padding: 40px 20px; }
+    h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; }
+    p { margin: 0 0 16px; }
+    .note { color: oklch(46.7% 0.084 273.5); }
+    a.button { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 20px;
+      border-radius: 14px; background: oklch(52.5% 0.127 146.3); color: #fff; font-weight: 700;
+      text-decoration: none; transition: background-color 150ms; }
+    a.button:hover, a.button:active { background: oklch(46.6% 0.115 146.1); }
+    a:focus-visible { outline: 3px solid oklch(35.1% 0.165 268.8); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { a.button { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GO ON עבר לכתובת חדשה</h1>
+    <p>האתר נמצא עכשיו בכתובת <span dir="ltr">go-on.guycohen85.workers.dev</span>. בעוד כמה שניות תעברו לשם לבד.</p>
+    <p class="note">מה שכתבתם בכתובת הקודמת נשאר בה ולא עבר לכתובת החדשה.</p>
+    <p><a class="button" id="go" href="https://go-on.guycohen85.workers.dev/">מעבר לאתר החדש</a></p>
+  </main>
+  <script>
+    // Same page on the new address: drop the /go-on base; the mockups are gone, so they go home.
+    var path = location.pathname.replace(/^\/go-on(?=\/|$)/, '') || '/';
+    if (path.indexOf('/docs/') === 0) path = '/';
+    var target = 'https://go-on.guycohen85.workers.dev' + path + location.search + location.hash;
+    document.getElementById('go').href = target;
+    setTimeout(function () { location.replace(target); }, 6000);
+  </script>
+</body>
+</html>

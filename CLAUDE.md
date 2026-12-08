@@ -40,7 +40,8 @@ npm run preview   # serve the build
 npm run check     # astro check (types)
 npm run check:links  # internal link check on dist/
 node scripts/make-icons.mjs  # regenerate icons from the logo
-SITE_URL=<final URL> npm run build && npx wrangler deploy  # deploy (client's Cloudflare account)
+PUBLIC_PREVIEW=1 npm run build && npx wrangler deploy  # deploy (for now: Guy's Cloudflare account, noindex)
+SITE_URL=<final URL> npm run build && npx wrangler deploy  # deploy at launch
 ```
 
 ## Workflow
